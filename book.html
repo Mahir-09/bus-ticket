@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Book Ticket | Bus Reservation System</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="bg-animated"></div>
+
+  <header class="nav-glass">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html"><span class="logo-circle">B</span> BusReserve</a>
+      <nav id="main-nav" class="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="routes.html" class="nav-link">Routes</a>
+        <a href="book.html" class="nav-link active">Book Ticket</a>
+        <a href="login.html" class="nav-link">Login</a>
+      </nav>
+      <button id="hamburger" class="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 style="text-align:center;margin:2rem 0;">Book Your Bus Ticket</h1>
+
+    <div class="booking-wrapper">
+      <div class="card-soft booking-form">
+        <h3>Passenger Details</h3>
+        <form id="booking-form">
+          <input type="text" placeholder="Full Name" required>
+          <input type="email" placeholder="Email Address" required>
+          <input type="tel" placeholder="Phone Number" required>
+          <select>
+            <option>Select Route</option>
+            <option>Mumbai → Pune</option>
+            <option>Nagpur → Hyderabad</option>
+            <option>Delhi → Jaipur</option>
+          </select>
+          <button class="btn btn-primary btn-block" type="submit">Confirm Booking</button>
+        </form>
+      </div>
+
+      <div class="card-soft seat-map">
+        <h3>Select Seat</h3>
+        <div class="seats">
+          <button class="seat">1</button>
+          <button class="seat">2</button>
+          <button class="seat booked" disabled>3</button>
+          <button class="seat">4</button>
+          <button class="seat">5</button>
+          <button class="seat">6</button>
+        </div>
+        <p class="seat-info">Booked seats are greyed out</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/main.js"></script>
+<script>
+  document.getElementById("booking-form").addEventListener("submit", async function(e){
+    e.preventDefault();
+
+    const name = document.querySelector('input[placeholder="Full Name"]').value;
+    const email = document.querySelector('input[placeholder="Email Address"]').value;
+    const phone = document.querySelector('input[placeholder="Phone Number"]').value;
+    const route = document.querySelector('select').value;
+    const seat = document.querySelector(".seat.selected")?.textContent || "Not Selected";
+
+    const bookingData = { name, email, phone, route, seat };
+
+    try {
+        const response = await fetch('http://localhost:3000/book', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(bookingData)
+        });
+
+        const result = await response.json();
+
+        if(response.ok) {
+            // Save data to localStorage as a fallback for the UI
+            localStorage.setItem("ticketName", name);
+            localStorage.setItem("ticketRoute", route);
+            localStorage.setItem("ticketSeat", seat);
+            
+            alert("Booking saved to Database!");
+            // Redirect to ticket page with the specific ID in the URL
+            window.location.href = `ticket.html?id=${result.bookingId}`;
+        }
+    } catch (error) {
+        alert("Server error! Is node running?");
+    }
+});
+// Add this to your book.html script or main.js
+document.querySelectorAll('.seat:not(.booked)').forEach(seat => {
+    seat.addEventListener('click', () => {
+        // Remove 'selected' from any other seat
+        document.querySelectorAll('.seat').forEach(s => s.classList.remove('selected'));
+        // Add 'selected' to the clicked seat
+        seat.classList.add('selected');
+    });
+});
+</script>
+
+</body>
+</html>

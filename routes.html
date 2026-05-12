@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Available Routes | Bus Reservation System</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="bg-animated"></div>
+
+  <header class="nav-glass">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html"><span class="logo-circle">B</span> BusReserve</a>
+      <nav id="main-nav" class="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="routes.html" class="nav-link active">Routes</a>
+        <a href="book.html" class="nav-link">Book Ticket</a>
+        <a href="login.html" class="nav-link">Login</a>
+      </nav>
+      <button id="hamburger" class="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 style="text-align:center;margin:2rem 0;">Available Bus Routes</h1>
+
+    <div class="route-list">
+      <div class="route-card card-soft">
+        <h3>Mumbai → Pune</h3>
+        <p>AC Sleeper | Departure: 6:00 AM | ₹550</p>
+        <a href="book.html" class="btn btn-primary">Book Now</a>
+      </div>
+
+      <div class="route-card card-soft">
+        <h3>Nagpur → Hyderabad</h3>
+        <p>Non-AC Seater | Departure: 9:30 PM | ₹720</p>
+        <a href="book.html" class="btn btn-primary">Book Now</a>
+      </div>
+
+      <div class="route-card card-soft">
+        <h3>Delhi → Jaipur</h3>
+        <p>AC Semi Sleeper | Departure: 8:00 AM | ₹670</p>
+        <a href="book.html" class="btn btn-primary">Book Now</a>
+      </div>
+
+      <div class="route-card card-soft">
+        <h3>Chandrapur → Nagpur</h3>
+        <p>AC Seater | Departure: 11:00 AM | ₹400</p>
+        <a href="book.html" class="btn btn-primary">Book Now</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+  </footer>
+
+  <script>
+  async function loadRoutes() {
+    const container = document.querySelector('.route-list');
+    
+    // 1. Get search parameters from the URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const searchFrom = urlParams.get('from');
+    const searchTo = urlParams.get('to');
+
+    try {
+        const response = await fetch('http://localhost:3000/api/routes');
+        let routes = await response.json();
+
+        // 2. If the user searched for something, filter the list
+        if (searchFrom && searchTo) {
+            const searchString = `${searchFrom} → ${searchTo}`;
+            routes = routes.filter(r => r.route_name === searchString);
+            
+            // Add a "Show All" button if we are filtering
+            container.insertAdjacentHTML('beforebegin', 
+                `<p style="text-align:center;">Showing results for <strong>${searchString}</strong>. 
+                <a href="routes.html">Show all routes</a></p>`
+            );
+        }
+
+        if (routes.length === 0) {
+            container.innerHTML = '<p style="text-align:center;">No matching buses found for this route.</p>';
+            return;
+        }
+
+        container.innerHTML = ''; 
+        routes.forEach(route => {
+            container.innerHTML += `
+                <div class="route-card card-soft">
+                    <h3>${route.route_name}</h3>
+                    <p>${route.bus_type} | Departure: ${route.departure_time} | ₹${route.price}</p>
+                    <a href="book.html?route=${encodeURIComponent(route.route_name)}" class="btn btn-primary">Book Now</a>
+                </div>
+            `;
+        });
+    } catch (error) {
+        console.error("Error:", error);
+    }
+}
+
+</script>
+</body>
+</html>

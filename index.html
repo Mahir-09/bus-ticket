@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bus Reservation System — Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="bg-animated"></div>
+
+  <header class="nav-glass">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html"><span class="logo-circle">B</span> BusReserve</a>
+      <nav id="main-nav" class="nav-menu">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="routes.html" class="nav-link">Routes</a>
+        <a href="book.html" class="nav-link">Book Ticket</a>
+        <a href="login.html" class="nav-link">Login</a>
+      </nav>
+      <button id="hamburger" class="hamburger" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-left">
+        <h1 class="hero-title">Smooth rides, <span class="accent">hassle-free</span> bookings</h1>
+        <p class="hero-sub">Book bus tickets across cities with beautiful UI, instant confirmation and easy management.</p>
+
+        <div class="hero-cta">
+          <a href="routes.html" class="btn btn-primary">Explore Routes</a>
+          <a href="book.html" class="btn btn-outline">Quick Book</a>
+        </div>
+
+        <div class="features">
+          <div class="feature"><strong>Live seats</strong><small>See seat availability in real-time</small></div>
+          <div class="feature"><strong>Secure payments</strong><small>Fast & safe checkout</small></div>
+          <div class="feature"><strong>24/7 support</strong><small>Chat & call support</small></div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="card-booking">
+          <h3>Quick Search</h3>
+          <form id="quick-search" class="search-form">
+            <div class="row">
+              <select name="from" id="from-city">
+                <option value="">From (Select City)</option>
+              </select>
+              <select name="to" id="to-city">
+                <option value="">To (Select City)</option>
+              </select>
+            </div>
+            <div class="row">
+              <input type="date" name="date">
+              <select name="passengers">
+                <option>1 passenger</option>
+                <option>2 passengers</option>
+                <option>3 passengers</option>
+              </select>
+            </div>
+            <button class="btn btn-primary btn-block" type="submit">Search Buses</button>
+          </form>
+        </div>
+
+        <div class="testimonial card-soft">
+          <p>"Fast booking, clean UI — highly recommended!"</p>
+          <small>- A Happy Traveller</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="container info-grid">
+      <article class="info-card"><h4>Safe & Comfortable</h4><p>We list verified bus operators with rated services and seat maps.</p></article>
+      <article class="info-card"><h4>Flexible cancellations</h4><p>Transparent policies and easy refunds if eligible.</p></article>
+      <article class="info-card"><h4>Multi-city support</h4><p>Inter-city & intra-city routes with schedule filters.</p></article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="right"><nav class="foot-links"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Help</a></nav></div>
+    </div>
+  </footer>
+
+  <script>
+  async function loadCityDropdowns() {
+    const fromSelect = document.getElementById('from-city');
+    const toSelect = document.getElementById('to-city');
+
+    try {
+      const response = await fetch('http://localhost:3000/api/cities');
+      const cities = await response.json();
+
+      cities.forEach(city => {
+        // Add to "From" dropdown
+        const optFrom = document.createElement('option');
+        optFrom.value = city;
+        optFrom.textContent = city;
+        fromSelect.appendChild(optFrom);
+
+        // Add to "To" dropdown
+        const optTo = document.createElement('option');
+        optTo.value = city;
+        optTo.textContent = city;
+        toSelect.appendChild(optTo);
+      });
+    } catch (error) {
+      console.error("Error loading cities:", error);
+    }
+  }
+
+  // Run when page loads
+  document.addEventListener('DOMContentLoaded', loadCityDropdowns);
+
+  // Handle Search Submission
+ document.getElementById('quick-search').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Get values from your new dropdowns
+    const from = document.getElementById('from-city').value;
+    const to = document.getElementById('to-city').value;
+    
+    if(!from || !to) {
+        alert("Please select both a starting point and a destination.");
+        return;
+    }
+    
+    // Redirect with parameters: routes.html?from=Mumbai&to=Pune
+    window.location.href = `routes.html?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`;
+});
+</script>
+</body>
+</html>

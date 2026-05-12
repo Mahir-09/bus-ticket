@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Official Ticket | Bus Reservation System</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .ticket-box {
+      max-width: 600px;
+      margin: 3rem auto;
+      padding: 2rem;
+      border: 2px dashed #555;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 12px;
+      text-align: left;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+    .ticket-header {
+        color: black;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .ticket-header h2 {
+        color: black;
+      margin: 0;
+    }
+    .ticket-details p {
+      margin: 0.5rem 0;
+      color: black;
+    }
+    .ticket-footer {
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-animated"></div>
+
+  <header class="nav-glass">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html"><span class="logo-circle">B</span> BusReserve</a>
+      <nav id="main-nav" class="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="routes.html" class="nav-link">Routes</a>
+        <a href="book.html" class="nav-link">Book Ticket</a>
+        <a href="login.html" class="nav-link">Logout</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="ticket-box" id="ticket">
+      <div class="ticket-header">
+        <h2>BusReserve Ticket</h2>
+        <p><strong>Ticket ID:</strong> <span id="ticketId"></span></p>
+      </div>
+      <hr>
+      <div class="ticket-details">
+        <p><strong>Passenger Name:</strong> <span id="tName"></span></p>
+        <p><strong>Route:</strong> <span id="tRoute"></span></p>
+        <p><strong>Seat No:</strong> <span id="tSeat"></span></p>
+        <p><strong>Date:</strong> <span id="tDate"></span></p>
+        <p><strong>Status:</strong> Confirmed ✅</p>
+      </div>
+      <hr>
+      <div class="ticket-footer">
+        <p>Thank you for booking with <strong>BusReserve</strong>.</p>
+        <p>Please arrive 15 minutes before departure.</p>
+        <button class="btn btn-primary" onclick="window.print()">🖨️ Download / Print Ticket</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> BusReserve. All rights reserved.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+  // 1. Get the Booking ID from the URL (e.g., ticket.html?id=5)
+const urlParams = new URLSearchParams(window.location.search);
+const bookingId = urlParams.get('id') || "BRS-TEMP";
+
+// 2. Load saved ticket info from localStorage
+const name = localStorage.getItem("ticketName") || "N/A";
+const route = localStorage.getItem("ticketRoute") || "N/A";
+const seat = localStorage.getItem("ticketSeat") || "N/A";
+const date = new Date().toLocaleDateString();
+
+// 3. Display Data
+document.getElementById("tName").textContent = name;
+document.getElementById("tRoute").textContent = route;
+document.getElementById("tSeat").textContent = seat;
+document.getElementById("tDate").textContent = date;
+
+// 4. Use the ACTUAL ID from the database
+document.getElementById("ticketId").textContent = "BRS-" + bookingId;
+
+// Cleanup: Optional - clear localStorage after displaying so it's fresh for next time
+// localStorage.removeItem("ticketName");
+// Change the date logic to use the value from the booking process
+const journeyDate = localStorage.getItem("journeyDate") || new Date().toLocaleDateString();
+
+document.getElementById("tDate").textContent = journeyDate;
+  </script>
+</body>
+</html>

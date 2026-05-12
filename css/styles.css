@@ -1,0 +1,201 @@
+:root {
+  --container-max: 1100px;
+  --glass: rgba(255,255,255,0.07);
+  --glass-2: rgba(255,255,255,0.04);
+  --accent-1: #7b61ff;
+  --accent-2: #ff6b6b;
+  --text: rgba(255,255,255,0.95);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Inter", sans-serif;
+  color: var(--text);
+  background: linear-gradient(135deg, #0f172a, #091126);
+  overflow-x: hidden;
+}
+
+.container { max-width: var(--container-max); margin: auto; padding: 1rem; }
+
+/* Animated gradient background */
+.bg-animated {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(120deg, var(--accent-1), var(--accent-2), #00d2ff);
+  filter: blur(80px);
+  opacity: 0.18;
+  animation: rotateBG 12s linear infinite;
+}
+
+@keyframes rotateBG {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Navbar */
+.nav-glass {
+  position: sticky;
+  top: 10px;
+  margin: 12px;
+  padding: 10px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, var(--glass), var(--glass-2));
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 30px rgba(2,6,23,0.6);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-circle {
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+  padding: 8px;
+  border-radius: 10px;
+  font-weight: 800;
+}
+
+.nav-menu {
+  display: flex;
+  gap: 12px;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--text);
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.nav-link:hover { background: rgba(255,255,255,0.05); }
+.nav-link.active { background: rgba(255,255,255,0.08); }
+
+/* Hero Section */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 30px;
+  align-items: center;
+  padding: 3rem 1rem;
+}
+
+.hero-title {
+  font-family: "Playfair Display", serif;
+  font-size: 2.6rem;
+  color: white;
+}
+
+.hero-title .accent {
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero-sub { opacity: 0.9; margin: 10px 0 20px; }
+
+.btn {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all .25s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+  color: white;
+  box-shadow: 0 8px 30px rgba(123,97,255,0.18);
+}
+
+.btn-primary:hover { transform: scale(1.05); }
+.btn-outline { border: 1px solid rgba(255,255,255,0.1); color: var(--text); }
+
+.card-booking, .card-soft {
+  background: rgba(255,255,255,0.05);
+  padding: 18px;
+  border-radius: 12px;
+  backdrop-filter: blur(6px);
+}
+
+.search-form input, .search-form select {
+  padding: 10px;
+  width: 100%;
+  margin: 6px 0;
+  border-radius: 10px;
+  border: none;
+  background: rgba(255,255,255,0.03);
+  color: var(--text);
+}
+
+/* Footer */
+.site-footer {
+  margin-top: 40px;
+  padding: 20px 0;
+  text-align: center;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.foot-links a {
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  margin: 0 8px;
+}
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; }
+  .nav-menu { display: none; }
+  .hamburger { display: block; }
+}
+/* Auth Forms */
+.auth-wrapper {
+  position: relative;
+  max-width: 420px;
+  margin: 5rem auto;
+  perspective: 1000px;
+}
+
+.auth-card {
+  transition: all 0.5s ease;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  position: absolute;
+  width: 100%;
+}
+
+.auth-card#register-card {
+  transform: rotateY(180deg);
+  opacity: 0;
+}
+
+.auth-card.active {
+  transform: rotateY(0);
+  opacity: 1;
+  z-index: 2;
+}
+
+.auth-card:not(.active) {
+  opacity: 0;
+  z-index: 1;
+}
+
+.seat.selected {
+    background-color: #2ecc71 !important; /* Green for selected */
+    color: white;
+    transform: scale(1.1);
+}
